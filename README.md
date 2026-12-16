@@ -22,6 +22,7 @@ attribute: [vtk.js](https://kitware.github.io/vtk-js) by Kitware
 <script>
 document.getElementById("@0").innerHTML = "";
 eval(`@'input`);
+"LIA: stop"
 </script>
 
 <div id="@0" style="height: 500px"></div>
@@ -33,6 +34,7 @@ eval(`@'input`);
 <script>
 document.getElementById("@0").innerHTML = "";
 eval(`@'1`);
+"LIA: stop"
 </script>
 
 <div id="@0" style="height: 500px"></div>
@@ -369,6 +371,7 @@ script:   https://raw.githubusercontent.com/LiaTemplates/VTK/0.1.2/dist/index.js
 <script>
 document.getElementById("@0").innerHTML = "";
 eval(`@'input`);
+"LIA: stop"
 </script>
 
 <div id="@0" style="height: 500px"></div>
@@ -380,6 +383,7 @@ eval(`@'input`);
 <script>
 document.getElementById("@0").innerHTML = "";
 eval(`@'1`);
+"LIA: stop"
 </script>
 
 <div id="@0" style="height: 500px"></div>
