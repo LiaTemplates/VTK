@@ -3,7 +3,7 @@ author:   André Dietrich
 
 email:    andre.dietrich@ovgu.de
 
-version:  0.1.1
+version:  0.1.2
 
 language: en
 
@@ -152,7 +152,7 @@ it, as you wish.
                                      {{1}}
 1. Load the macros via (pinned version or latest)
 
-   `import: https://raw.githubusercontent.com/LiaTemplates/VTK/0.1.1/README.md`
+   `import: https://raw.githubusercontent.com/LiaTemplates/VTK/0.1.2/README.md`
 
    `import: https://raw.githubusercontent.com/LiaTemplates/VTK/master/README.md`
 
@@ -250,7 +250,7 @@ The vtk.js bundle is built with [Parcel](https://parceljs.org) from
 copy the macros, load the bundle via its absolute URL:
 
 ``` html
-script:   https://raw.githubusercontent.com/LiaTemplates/VTK/0.1.1/dist/index.js
+script:   https://raw.githubusercontent.com/LiaTemplates/VTK/0.1.2/dist/index.js
 
 @VTK.eval
 <script>
