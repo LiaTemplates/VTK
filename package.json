@@ -1,6 +1,6 @@
 {
   "name": "lia-vtk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LiaScript template for vtk.js: run and edit VTK visualizations in Markdown",
   "app": "dist/index.js",
   "scripts": {
