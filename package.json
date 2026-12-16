@@ -1,0 +1,27 @@
+{
+  "name": "lia-vtk",
+  "version": "0.1.0",
+  "description": "LiaScript template for vtk.js: run and edit VTK visualizations in Markdown",
+  "app": "dist/index.js",
+  "scripts": {
+    "build": "npx parcel build src/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liaTemplates/VTK.git"
+  },
+  "author": "André Dietrich",
+  "license": "BSD-3-Clause",
+  "targets": {
+    "app": {
+      "sourceMap": false
+    }
+  },
+  "devDependencies": {
+    "@kitware/vtk.js": "^38.2.20",
+    "parcel": "^2.16.4"
+  },
+  "overrides": {
+    "@lezer/lr": "1.4.13"
+  }
+}

@@ -3,22 +3,25 @@ author:   André Dietrich
 
 email:    andre.dietrich@ovgu.de
 
-version:  0.0.3
+version:  0.1.0
 
 language: en
 
 narrator: US English Female
 
-logo:     https://danstoj.pythonanywhere.com/static/adoc/3d_graph.png
+logo:     https://kitware.github.io/vtk-js/logo.svg
 
-comment:  A set of templetes for VTK programming and visualization in LiaScript.
+comment:  A set of templates for VTK programming and visualization in LiaScript.
 
-script:   https://unpkg.com/vtk.js
+script:   dist/index.js
+
+attribute: [vtk.js](https://kitware.github.io/vtk-js) by Kitware
+           is licensed under [BSD-3-Clause](https://github.com/Kitware/vtk-js/blob/master/LICENSE)
 
 @VTK.eval
 <script>
 document.getElementById("@0").innerHTML = "";
-eval(`@input`);
+eval(`@'input`);
 </script>
 
 <div id="@0" style="height: 500px"></div>
@@ -29,7 +32,7 @@ eval(`@input`);
 @VTK.run
 <script>
 document.getElementById("@0").innerHTML = "";
-eval(`@1`);
+eval(`@'1`);
 </script>
 
 <div id="@0" style="height: 500px"></div>
@@ -100,7 +103,7 @@ mapper.setInputConnection(reader.getOutputPort());
 
 reader
   .setUrl(
-    '@1',
+    '@'1',
     { fullPath: true, compression: 'zip', loadData: true }
   )
   .then(() => {
@@ -112,7 +115,6 @@ reader
     renderWindow.render();
   });
 
-console.log("loading")
 </script>
 
 <div id="vtk_@0" style="height: 500px"></div>
@@ -125,34 +127,38 @@ console.log("loading")
 
                                    --{{0}}--
 This document defines some basic macros for applying
-[VTKjs](https://kitware.github.io/vtk-js/examples/) in
+[vtk.js](https://kitware.github.io/vtk-js/examples/) (v38) in
 [LiaScript](https://LiaScript.github.io), to make VTK programs in Markdown
-executeable and editable.
+executable and editable. The full `vtk` namespace is available globally.
 
 __Try it on LiaScript:__
 
-https://liascript.github.io/course/?https://raw.githubusercontent.com/liaTemplates/vtk/master/README.md
+https://liascript.github.io/course/?https://raw.githubusercontent.com/liaTemplates/VTK/master/README.md
 
 __See the project on Github:__
 
-https://github.com/liaTemplates/vtk
+https://github.com/liaTemplates/VTK
 
                                    --{{1}}--
 There are three ways to use this template. The easiest way is to use the
-`import` statement and the url of the raw text-file of the master branch or any
-other branch or version. But you can also copy the required functionionality
-directly into the header of your Markdown document, see therefor the
-[last slide](#5). And of course, you could also clone this project and change
+`import` statement and the url of the raw text-file of a pinned version or of
+the master branch. But you can also copy the required functionality directly
+into the header of your Markdown document, see therefore the
+[last slide](#6). And of course, you could also clone this project and change
 it, as you wish.
 
                                      {{1}}
-1. Load the macros via
+1. Load the macros via (pinned version or latest)
 
-   `import: https://raw.githubusercontent.com/liaTemplates/vtk/master/README.md`
+   `import: https://raw.githubusercontent.com/liaTemplates/VTK/0.1.0/README.md`
+
+   `import: https://raw.githubusercontent.com/liaTemplates/VTK/master/README.md`
 
 2. Copy the definitions into your Project
 
-3. Clone this repository on GitHub
+3. Clone this repository on GitHub, then rebuild the vtk.js bundle with
+
+   `npm install && npm run build`
 
 
 ## `VTK.eval`
@@ -237,13 +243,17 @@ renderWindow.render();
 
 ## Implementation
 
+The vtk.js bundle is built with [Parcel](https://parceljs.org) from
+`src/index.js` into `dist/index.js` (`npm install && npm run build`). If you
+copy the macros, load the bundle via its absolute URL:
+
 ``` html
-script:   https://unpkg.com/vtk.js
+script:   https://raw.githubusercontent.com/liaTemplates/VTK/0.1.0/dist/index.js
 
 @VTK.eval
 <script>
 document.getElementById("@0").innerHTML = "";
-eval(`@input`);
+eval(`@'input`);
 </script>
 
 <div id="@0" style="height: 500px"></div>
@@ -254,7 +264,7 @@ eval(`@input`);
 @VTK.run
 <script>
 document.getElementById("@0").innerHTML = "";
-eval(`@1`);
+eval(`@'1`);
 </script>
 
 <div id="@0" style="height: 500px"></div>
@@ -324,7 +334,7 @@ mapper.setInputConnection(reader.getOutputPort());
 
 reader
   .setUrl(
-    '@1',
+    '@'1',
     { fullPath: true, compression: 'zip', loadData: true }
   )
   .then(() => {
