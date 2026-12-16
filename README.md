@@ -113,6 +113,8 @@ reader
     renderer.getActiveCamera().elevation(70);
     renderer.updateLightsGeometryToFollowCamera();
     renderWindow.render();
+    // the first frame after loading can stay empty on real GPUs; render again, as a click would
+    requestAnimationFrame(() => renderWindow.render());
   });
 
 </script>
@@ -344,6 +346,8 @@ reader
     renderer.getActiveCamera().elevation(70);
     renderer.updateLightsGeometryToFollowCamera();
     renderWindow.render();
+    // the first frame after loading can stay empty on real GPUs; render again, as a click would
+    requestAnimationFrame(() => renderWindow.render());
   });
 
 </script>
