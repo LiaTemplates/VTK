@@ -146,7 +146,7 @@ There are three ways to use this template. The easiest way is to use the
 `import` statement and the url of the raw text-file of a pinned version or of
 the master branch. But you can also copy the required functionality directly
 into the header of your Markdown document, see therefore the
-[last slide](#6). And of course, you could also clone this project and change
+[last slide](#9). And of course, you could also clone this project and change
 it, as you wish.
 
                                      {{1}}
@@ -241,6 +241,119 @@ renderWindow.render();
 
 
 @VTK.loadIframe(https://kitware.github.io/vtk-js-datasets/data/vti/head-binary-zlib.vti)
+
+
+## Example: Several Objects
+
+                                   --{{0}}--
+Every object in a scene is a pipeline of its own: a source creates the
+geometry, a mapper turns it into graphics primitives and an actor places it in
+the scene. Color, position and opacity are properties of the actor.
+
+```js
+var view = document.getElementById("view_objects");
+var fullScreenRenderer = vtk.Rendering.Misc.vtkFullScreenRenderWindow.newInstance({
+    rootContainer: view,
+    containerStyle: { height: '100%', overflow: 'hidden' },
+    background: [0.1, 0.1, 0.15]
+});
+var renderer = fullScreenRenderer.getRenderer();
+
+function addObject(source, color, position, opacity) {
+    var mapper = vtk.Rendering.Core.vtkMapper.newInstance();
+    mapper.setInputConnection(source.getOutputPort());
+
+    var actor = vtk.Rendering.Core.vtkActor.newInstance();
+    actor.setMapper(mapper);
+    actor.setPosition(...position);
+    actor.getProperty().setColor(...color);
+    actor.getProperty().setOpacity(opacity);
+    renderer.addActor(actor);
+}
+
+var Sources = vtk.Filters.Sources;
+addObject(Sources.vtkCubeSource.newInstance(), [0.9, 0.3, 0.3], [-2, 0, 0], 1.0);
+addObject(Sources.vtkSphereSource.newInstance({ thetaResolution: 32, phiResolution: 32 }),
+          [0.3, 0.8, 0.4], [0, 0, 0], 0.5);
+addObject(Sources.vtkConeSource.newInstance({ resolution: 32 }), [0.3, 0.5, 0.9], [2, 0, 0], 1.0);
+
+renderer.resetCamera();
+renderer.getActiveCamera().zoom(0.8);
+fullScreenRenderer.getRenderWindow().render();
+```
+@VTK.eval(view_objects)
+
+## Example: Coloring by Scalars
+
+                                   --{{0}}--
+Filters sit between source and mapper. The calculator computes a new value for
+every point, here its height (the y coordinate), and the mapper colors the
+surface by it. Try another formula, for example `xyz[0] * xyz[1]`.
+
+```js
+var view = document.getElementById("view_height");
+var fullScreenRenderer = vtk.Rendering.Misc.vtkFullScreenRenderWindow.newInstance({
+    rootContainer: view,
+    containerStyle: { height: '100%', overflow: 'hidden' },
+    background: [0, 0, 0]
+});
+
+var FieldDataTypes = vtk.Common.DataModel.vtkDataSet.FieldDataTypes;
+
+var sphere = vtk.Filters.Sources.vtkSphereSource.newInstance({ thetaResolution: 64, phiResolution: 64 });
+
+// compute a scalar "height" (the y coordinate) for every point
+var calculator = vtk.Filters.General.vtkCalculator.newInstance();
+calculator.setInputConnection(sphere.getOutputPort());
+calculator.setFormulaSimple(FieldDataTypes.POINT, [], 'height', (xyz) => xyz[1]);
+
+var mapper = vtk.Rendering.Core.vtkMapper.newInstance();
+mapper.setInputConnection(calculator.getOutputPort());
+mapper.setScalarRange(-0.5, 0.5);
+
+var actor = vtk.Rendering.Core.vtkActor.newInstance();
+actor.setMapper(mapper);
+
+var renderer = fullScreenRenderer.getRenderer();
+renderer.addActor(actor);
+renderer.resetCamera();
+fullScreenRenderer.getRenderWindow().render();
+```
+@VTK.eval(view_height)
+
+## Example: Glyphs
+
+                                   --{{0}}--
+A glyph mapper copies a small shape onto every point of a data set. Here a
+cone is placed on each point of a sphere and turned along the surface normal.
+
+```js
+var view = document.getElementById("view_glyphs");
+var fullScreenRenderer = vtk.Rendering.Misc.vtkFullScreenRenderWindow.newInstance({
+    rootContainer: view,
+    containerStyle: { height: '100%', overflow: 'hidden' },
+    background: [0, 0, 0]
+});
+
+var sphere = vtk.Filters.Sources.vtkSphereSource.newInstance({ thetaResolution: 16, phiResolution: 16 });
+var cone   = vtk.Filters.Sources.vtkConeSource.newInstance({ resolution: 12, height: 0.1, radius: 0.02 });
+
+// place one cone on every sphere point, pointing along the surface normal
+var mapper = vtk.Rendering.Core.vtkGlyph3DMapper.newInstance({ orientationArray: 'Normals' });
+mapper.setInputConnection(sphere.getOutputPort(), 0);
+mapper.setInputConnection(cone.getOutputPort(), 1);
+
+var actor = vtk.Rendering.Core.vtkActor.newInstance();
+actor.setMapper(mapper);
+actor.getProperty().setColor(1.0, 0.8, 0.3);
+
+var renderer = fullScreenRenderer.getRenderer();
+renderer.addActor(actor);
+renderer.resetCamera();
+renderer.getActiveCamera().elevation(30);
+fullScreenRenderer.getRenderWindow().render();
+```
+@VTK.eval(view_glyphs)
 
 
 ## Implementation
