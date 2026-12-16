@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/liaTemplates/VTK.git"
+    "url": "git+https://github.com/LiaTemplates/VTK.git"
   },
   "author": "André Dietrich",
   "license": "BSD-3-Clause",

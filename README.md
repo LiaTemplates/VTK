@@ -135,11 +135,11 @@ executable and editable. The full `vtk` namespace is available globally.
 
 __Try it on LiaScript:__
 
-https://liascript.github.io/course/?https://raw.githubusercontent.com/liaTemplates/VTK/master/README.md
+https://liascript.github.io/course/?https://raw.githubusercontent.com/LiaTemplates/VTK/master/README.md
 
 __See the project on Github:__
 
-https://github.com/liaTemplates/VTK
+https://github.com/LiaTemplates/VTK
 
                                    --{{1}}--
 There are three ways to use this template. The easiest way is to use the
@@ -152,9 +152,9 @@ it, as you wish.
                                      {{1}}
 1. Load the macros via (pinned version or latest)
 
-   `import: https://raw.githubusercontent.com/liaTemplates/VTK/0.1.1/README.md`
+   `import: https://raw.githubusercontent.com/LiaTemplates/VTK/0.1.1/README.md`
 
-   `import: https://raw.githubusercontent.com/liaTemplates/VTK/master/README.md`
+   `import: https://raw.githubusercontent.com/LiaTemplates/VTK/master/README.md`
 
 2. Copy the definitions into your Project
 
@@ -250,7 +250,7 @@ The vtk.js bundle is built with [Parcel](https://parceljs.org) from
 copy the macros, load the bundle via its absolute URL:
 
 ``` html
-script:   https://raw.githubusercontent.com/liaTemplates/VTK/0.1.1/dist/index.js
+script:   https://raw.githubusercontent.com/LiaTemplates/VTK/0.1.1/dist/index.js
 
 @VTK.eval
 <script>
